@@ -1,6 +1,6 @@
 import TaskCard from "./TaskCard.jsx";
 
-export default function Column({ title, status, tasks, onMove, onDelete, onEdit }) {
+export default function Column({ title, emptyText, tasks, onMove, onDelete, onEdit }) {
   return (
     <div className="column">
       <div className="column-header">
@@ -8,7 +8,7 @@ export default function Column({ title, status, tasks, onMove, onDelete, onEdit 
         <span className="count">{tasks.length}</span>
       </div>
       <div className="column-body">
-        {tasks.length === 0 && <p className="empty-hint">Nothing here</p>}
+        {tasks.length === 0 && <p className="empty-hint">{emptyText}</p>}
         {tasks.map((task) => (
           <TaskCard
             key={task.id}
