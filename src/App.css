@@ -2,22 +2,25 @@
   box-sizing: border-box;
 }
 
-/* The app is always dark, so override the light-mode heading colour
-   and frame border inherited from the Vite starter styles in index.css. */
-#root {
-  border-inline: none;
-}
-
-.app h1,
-.app h2 {
-  color: #e9edf1;
+:root {
+  color-scheme: dark;
+  font: 16px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.18px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
   background: #0f1115;
   color: #e9edf1;
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2 {
+  font-weight: 500;
+  line-height: 1.18;
 }
 
 .app {
@@ -26,14 +29,19 @@ body {
   padding: 32px 20px 60px;
 }
 
+.app-header {
+  text-align: center;
+}
+
 .app-header h1 {
   margin: 0;
-  font-size: 2rem;
+  font-size: 2.25rem;
+  letter-spacing: -1px;
 }
 
 .subtitle {
   color: #9aa4b2;
-  margin-top: 4px;
+  margin: 4px 0 0;
 }
 
 .task-form {
@@ -92,11 +100,12 @@ button.danger {
 
 .search {
   flex: 1;
+  min-width: 0;
 }
 
 .board {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -136,10 +145,10 @@ button.danger {
 }
 
 .empty-hint {
-  color: #5c6472;
+  color: #8b95a3;
   font-size: 0.85rem;
   text-align: center;
-  margin-top: 20px;
+  margin: 20px 0 0;
 }
 
 .task-card {
@@ -172,6 +181,8 @@ button.danger {
 .task-card-top h3 {
   margin: 0;
   font-size: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .priority-dot {
@@ -196,17 +207,50 @@ button.danger {
 .task-notes {
   color: #9aa4b2;
   font-size: 0.85rem;
-  margin: 6px 0 10px;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
 }
 
 .task-card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: 10px;
 }
 
 .task-card-actions button {
   padding: 5px 9px;
   font-size: 0.78rem;
   background: #1a1f29;
+}
+
+.undo-area {
+  position: sticky;
+  bottom: 16px;
+  margin-top: 16px;
+}
+
+.undo-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  background: #1f242e;
+  border: 1px solid #2d3340;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.undo-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.quiet {
+  background: transparent;
 }
