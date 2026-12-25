@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 
-export function useLocalStorage(key, initialValue) {
+// `clean` checks the saved value and returns null when it cannot be used.
+export function useLocalStorage(key, initialValue, clean) {
   const [value, setValue] = useState(() => {
     try {
       const stored = window.localStorage.getItem(key);
-      return stored ? JSON.parse(stored) : initialValue;
+      return clean(JSON.parse(stored)) ?? initialValue;
     } catch {
       return initialValue;
     }
@@ -14,7 +15,7 @@ export function useLocalStorage(key, initialValue) {
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // storage unavailable (e.g. private mode) — fail silently
+      // Storage is unavailable (private mode, for example). The board still works until reload.
     }
   }, [key, value]);
 
